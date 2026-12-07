@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SI Reklame Klungkung | Pendataan Potensi WP</title>
+<script src="config.js"></script>
+<style>
+:root{--navy:#153b5b;--blue:#1d658e;--teal:#159b91;--bg:#f3f6fa;--ink:#1c2c3a;--muted:#718096;--line:#e4eaf0;--white:#fff;--orange:#f0a33a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(115deg,#123653,#1b6888);color:#fff;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:46px;height:46px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-size:24px}
+h1{font-size:20px;margin:0;font-weight:750}header p{margin:3px 0 0;color:#d7e8f2;font-size:12px}
+.wrap{max-width:1440px;margin:auto;padding:22px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:650;cursor:pointer;font-size:13px}
+.primary{background:var(--teal);color:#fff}.secondary{background:#e8f0f6;color:var(--navy)}.danger{background:#fff0ef;color:#b42318}.ghost{background:#ffffff22;color:#fff;border:1px solid #ffffff55}
+input,select,textarea{font:inherit;border:1px solid #d7e0e8;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#269baf;box-shadow:0 0 0 3px #159b911c}
+.search{flex:1;min-width:220px}.toolbar select{width:auto;min-width:165px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0 20px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px;box-shadow:0 2px 8px #17334b08}.stat .k{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px;color:var(--navy)}.stat small{color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 2px 8px #17334b08}
+.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel-head h2{font-size:16px;margin:0;color:var(--navy)}.muted{color:var(--muted)}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1050px}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #edf1f5;vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#607487;background:#f8fafc;position:sticky;top:0;z-index:1}td{font-size:13px}tbody tr:hover{background:#f8fbfd}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#e7f5f3;color:#08786f;font-size:11px;font-weight:700}.thumb{width:56px;height:44px;object-fit:cover;border-radius:6px;background:#edf2f7}.actions{display:flex;gap:6px}.mini{padding:6px 9px;font-size:11px}.empty{text-align:center;padding:38px;color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:#10283dcc;z-index:5;padding:20px;overflow:auto}.modal.show{display:grid;place-items:center}.dialog{background:#fff;width:min(760px,100%);border-radius:15px;box-shadow:0 18px 70px #071b2c55;overflow:hidden}.dialog-head{padding:17px 20px;background:#f8fafc;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.dialog-head h3{margin:0;color:var(--navy)}.form{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:12px;font-weight:700;color:#536779;margin-bottom:6px}.field.full{grid-column:1/-1}.form textarea{min-height:82px;resize:vertical}.dialog-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.hint{font-size:11px;color:var(--muted);margin-top:5px}.status{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#fff7e8;color:#865b12;font-size:12px}.status.ok{background:#e9f7f2;color:#08745e}.hidden{display:none}
+@media(max-width:760px){header{padding:18px}.wrap{padding:13px}.stats{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar select{flex:1}.stat strong{font-size:22px}}
+
+.site-footer{max-width:1440px;margin:24px auto 0;padding:18px 22px 24px;color:#718096;font-size:12px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #e4eaf0}
+.site-footer a{color:#1d658e;text-decoration:none}.site-footer a:hover{text-decoration:underline}
+.site-footer nav{display:flex;gap:7px;align-items:center}
+@media(max-width:600px){.site-footer{flex-direction:column;gap:5px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">▦</div><div><h1>SI REKLAME KLUNGKUNG</h1><p>Sistem Pendataan dan Monitoring Potensi Wajib Pajak Reklame</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" onclick="openForm()">＋ Tambah Data</button></div></header>
+<main class="wrap">
+<div id="status" class="status">Hubungkan aplikasi dengan Google Spreadsheet melalui petunjuk pada README. Tampilan saat ini menggunakan data awal yang disertakan.</div>
+<div class="toolbar">
+<input id="q" class="search" placeholder="Cari nama reklame, alamat, wajib pajak..." oninput="render()">
+<select id="kecamatan" onchange="render()"><option value="">Semua Kecamatan</option><option>Banjarangkan</option><option>Dawan</option><option>Klungkung</option><option>Perlu Konfirmasi</option></select>
+<select id="kunjungan" onchange="render()"><option value="">Semua Status Kunjungan</option><option value="sudah">Sudah dikunjungi</option><option value="belum">Belum ada keterangan</option></select>
+<button class="secondary" onclick="loadData()">↻ Muat Ulang</button><button class="secondary" onclick="exportCsv()">↓ Ekspor CSV</button><button class="primary" onclick="exportPdf()">↓ Export PDF</button>
+</div>
+<section class="stats">
+<div class="stat"><span class="k">Total Potensi WP</span><strong id="total">0</strong><small>Data reklame terdaftar</small></div>
+<div class="stat"><span class="k">Kecamatan Banjarangkan</span><strong id="banjarangkan">0</strong><small>Data lokasi</small></div>
+<div class="stat"><span class="k">Kecamatan Dawan</span><strong id="dawan">0</strong><small>Data lokasi</small></div>
+<div class="stat"><span class="k">Kecamatan Klungkung</span><strong id="klungkung">0</strong><small>Data lokasi</small></div>
+</section>
+<section class="panel"><div class="panel-head"><div><h2>Daftar Potensi Wajib Pajak Reklame</h2><span class="muted" id="count">0 data</span></div><span class="muted">Urut kecamatan dan alamat</span></div>
+<div class="table-wrap"><table><thead><tr><th>No</th><th>Foto</th><th>Nama Reklame</th><th>Alamat / Lokasi</th><th>Kecamatan</th><th>Nama Wajib Pajak</th><th>No. Telp / WA</th><th>Tgl Kunjungan</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="empty" class="empty hidden">Tidak ada data yang sesuai dengan pencarian.</div></section>
+</main>
+
+<footer class="site-footer">
+  <div>Developed with 💖 by <a href="https://sipatuh-pi.vercel.app/#" target="_blank" rel="noopener"><strong>Putu Satya</strong></a></div>
+  <nav>
+    <a href="https://sipatuh-pi.vercel.app/#" target="_blank" rel="noopener">Privacy Policy</a>
+    <span>·</span>
+    <a href="https://sipatuh-pi.vercel.app/#" target="_blank" rel="noopener">Terms of Service</a>
+  </nav>
+</footer>
+\n<div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h3 id="formTitle">Tambah Data Potensi WP</h3><button class="secondary mini" onclick="closeForm()">✕ Tutup</button></div>
+<form id="recordForm" onsubmit="saveRecord(event)"><div class="form">
+<input type="hidden" id="recordId">
+<div class="field"><label>Nama Reklame *</label><input id="namaReklame" required></div>
+<div class="field"><label>Kecamatan *</label><select id="formKecamatan" required><option value="">Pilih Kecamatan</option><option>Banjarangkan</option><option>Dawan</option><option>Klungkung</option><option>Perlu Konfirmasi</option></select></div>
+<div class="field full"><label>Alamat / Lokasi Reklame *</label><input id="alamat" required placeholder="Contoh: Jl Raya Banjarangkan"></div>
+<div class="field"><label>Nama Wajib Pajak</label><input id="namaWP"></div>
+<div class="field"><label>No. Telepon / WhatsApp</label><input id="telepon"></div>
+<div class="field"><label>Tanggal Kunjungan</label><input id="tanggal" placeholder="Contoh: 7 Desember 2026"></div>
+<div class="field"><label>URL Foto Reklame</label><input id="gambarUrl" placeholder="https://..."><div class="hint">Masukkan tautan foto yang dapat diakses publik. Upload foto langsung dapat ditambahkan melalui Google Drive.</div></div>
+<div class="field full"><label>Keterangan / Hasil Kunjungan</label><textarea id="keterangan" placeholder="Catatan hasil pendataan atau kunjungan..."></textarea></div>
+</div><div class="dialog-foot"><button type="button" class="secondary" onclick="closeForm()">Batal</button><button class="primary" type="submit">Simpan Data</button></div></form></div></div>
+<script>
+const SEED_URL='data_awal.json';
+let data=[],apiUrl=(window.APP_CONFIG&&window.APP_CONFIG.API_URL)||'';
+const $=id=>document.getElementById(id);
+function setStatus(msg,ok=false){$('status').textContent=msg;$('status').className='status'+(ok?' ok':'')}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sortData(a){const order={'Banjarangkan':0,'Dawan':1,'Klungkung':2,'Perlu Konfirmasi':3};return a.sort((x,y)=>(order[x.kecamatan]??9)-(order[y.kecamatan]??9)||x.alamat.localeCompare(y.alamat,'id')||x.namaReklame.localeCompare(y.namaReklame,'id'))}
+async function loadData(){
+ if(apiUrl){try{const result=await jsonp({action:'list'});if(result.ok){data=result.data||[];setStatus('Terhubung dengan Google Spreadsheet. Data berhasil dimuat.',true);render();return;}throw Error(result.message||'Gagal memuat data')}catch(e){setStatus('Koneksi Spreadsheet gagal: '+e.message+'. Menampilkan data awal.');}}
+ try{const r=await fetch(SEED_URL);if(!r.ok)throw Error('data awal tidak ditemukan');data=await r.json();setStatus('Mode data awal. Atur URL Web App Apps Script agar perubahan tersimpan ke Google Spreadsheet.');}catch(e){data=[];setStatus('Data belum tersedia. Periksa konfigurasi aplikasi.');}
+ render();
+}
+function jsonp(params){return new Promise((resolve,reject)=>{const cb='wp_cb_'+Date.now()+'_'+Math.floor(Math.random()*10000);const s=document.createElement('script');const t=setTimeout(()=>{cleanup();reject(Error('Waktu koneksi habis'))},18000);function cleanup(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=v=>{cleanup();resolve(v)};params.callback=cb; s.src=apiUrl+(apiUrl.includes('?')?'&':'?')+new URLSearchParams(params).toString();s.onerror=()=>{cleanup();reject(Error('Tidak dapat menghubungi Apps Script'))};document.body.appendChild(s)})}
+function render(){
+ const q=$('q').value.toLowerCase(),k=$('kecamatan').value,v=$('kunjungan').value;
+ const filtered=sortData(data.filter(x=>(!k||x.kecamatan===k)&&(!v||(v==='sudah'?/sudah dikunjungi/i.test(x.keterangan):!x.keterangan))&&[x.namaReklame,x.alamat,x.namaWP,x.telepon,x.keterangan].join(' ').toLowerCase().includes(q)));
+ $('total').textContent=data.length;$('banjarangkan').textContent=data.filter(x=>x.kecamatan==='Banjarangkan').length;$('dawan').textContent=data.filter(x=>x.kecamatan==='Dawan').length;$('klungkung').textContent=data.filter(x=>x.kecamatan==='Klungkung').length;$('count').textContent=filtered.length+' data ditampilkan';
+ $('rows').innerHTML=filtered.map((x,i)=>`<tr><td>${i+1}</td><td>${x.gambarUrl?`<a href="${esc(x.gambarUrl)}" target="_blank"><img class="thumb" src="${esc(x.gambarUrl)}" onerror="this.style.display='none'"></a>`:'<span class="thumb" style="display:grid;place-items:center">—</span>'}</td><td><b>${esc(x.namaReklame)}</b></td><td>${esc(x.alamat)}</td><td><span class="pill">${esc(x.kecamatan)}</span></td><td>${esc(x.namaWP)}</td><td>${esc(x.telepon)}</td><td>${esc(x.tanggalKunjungan)}</td><td>${esc(x.keterangan)}</td><td><div class="actions"><button class="secondary mini" onclick="editRecord('${esc(x.id)}')">Edit</button><button class="danger mini" onclick="deleteRecord('${esc(x.id)}')">Hapus</button></div></td></tr>`).join('');
+ $('empty').classList.toggle('hidden',filtered.length>0);
+}
+function openForm(x=null){$('recordForm').reset();$('recordId').value=x?.id||'';$('formTitle').textContent=x?'Edit Data Potensi WP':'Tambah Data Potensi WP';if(x){$('namaReklame').value=x.namaReklame||'';$('formKecamatan').value=x.kecamatan||'';$('alamat').value=x.alamat||'';$('namaWP').value=x.namaWP||'';$('telepon').value=x.telepon||'';$('tanggal').value=x.tanggalKunjungan||'';$('gambarUrl').value=x.gambarUrl||'';$('keterangan').value=x.keterangan||''}$('modal').classList.add('show')}
+function closeForm(){$('modal').classList.remove('show')}
+function editRecord(id){const x=data.find(r=>String(r.id)===String(id));if(x)openForm(x)}
+async function saveRecord(e){e.preventDefault();const id=$('recordId').value||String(Date.now());const x={id,namaReklame:$('namaReklame').value.trim(),kecamatan:$('formKecamatan').value,alamat:$('alamat').value.trim(),namaWP:$('namaWP').value.trim(),telepon:$('telepon').value.trim(),tanggalKunjungan:$('tanggal').value.trim(),gambarUrl:$('gambarUrl').value.trim(),keterangan:$('keterangan').value.trim()};const old=data.findIndex(r=>String(r.id)===String(id));if(old>=0)data[old]=x;else data.push(x);closeForm();render();if(apiUrl){try{const res=await jsonp({action:'save',payload:JSON.stringify(x)});if(!res.ok)throw Error(res.message||'Gagal menyimpan');setStatus('Data berhasil disimpan ke Google Spreadsheet.',true)}catch(err){setStatus('Data tampil di layar, tetapi gagal tersimpan ke Spreadsheet: '+err.message)}}else setStatus('Data berubah di tampilan sementara. Hubungkan Apps Script agar tersimpan permanen.');}
+async function deleteRecord(id){if(!confirm('Hapus data ini?'))return;const old=data.find(x=>String(x.id)===String(id));data=data.filter(x=>String(x.id)!==String(id));render();if(apiUrl){try{const r=await jsonp({action:'delete',id});if(!r.ok)throw Error(r.message);setStatus('Data berhasil dihapus dari Spreadsheet.',true)}catch(e){if(old)data.push(old);render();setStatus('Gagal menghapus data: '+e.message)}}}
+
+function exportPdf(){
+ const q=$('q').value.toLowerCase(),k=$('kecamatan').value,v=$('kunjungan').value;
+ const rows=sortData(data.filter(x=>(!k||x.kecamatan===k)&&(!v||(v==='sudah'?/sudah dikunjungi/i.test(x.keterangan):!x.keterangan))&&[x.namaReklame,x.alamat,x.namaWP,x.telepon,x.keterangan].join(' ').toLowerCase().includes(q)));
+ const escPdf=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const body=rows.map((x,i)=>`<tr>
+ <td>${i+1}</td><td>${x.gambarUrl?`<img src="${escPdf(new URL(x.gambarUrl,location.href).href)}">`:'-'}</td>
+ <td><b>${escPdf(x.namaReklame)}</b></td><td>${escPdf(x.alamat)}</td><td>${escPdf(x.kecamatan)}</td>
+ <td>${escPdf(x.namaWP)}</td><td>${escPdf(x.telepon)}</td><td>${escPdf(x.tanggalKunjungan)}</td><td>${escPdf(x.keterangan)}</td></tr>`).join('');
+ const title='LAPORAN DATA POTENSI WAJIB PAJAK REKLAME';
+ const sub=`Kabupaten Klungkung · Dicetak ${new Date().toLocaleString('id-ID')} · ${rows.length} data`;
+ const w=window.open('','_blank');
+ if(!w){alert('Popup diblokir. Izinkan popup untuk situs ini, lalu coba kembali.');return;}
+ w.document.open();
+ w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${title}</title>
+ <style>
+ @page{size:A4 landscape;margin:12mm}
+ body{font:10px Arial,sans-serif;color:#1c2c3a}
+ h1{font-size:17px;text-align:center;margin:0 0 5px;color:#153b5b}
+ .sub{text-align:center;color:#607487;margin:0 0 16px;font-size:10px}
+ table{width:100%;border-collapse:collapse;table-layout:fixed}
+ th,td{border:1px solid #cbd5df;padding:5px;vertical-align:top;overflow-wrap:anywhere}
+ th{background:#eaf1f6;color:#153b5b;font-size:9px}
+ td{font-size:8px}
+ img{max-width:66px;max-height:50px;object-fit:contain}
+ .foot{margin-top:12px;text-align:center;color:#718096;font-size:8px}
+ tr{break-inside:avoid}
+ </style></head><body><h1>${title}</h1><p class="sub">${sub}</p>
+ <table><thead><tr><th style="width:3%">No</th><th style="width:8%">Foto</th><th style="width:13%">Nama Reklame</th><th style="width:13%">Alamat / Lokasi</th><th style="width:8%">Kecamatan</th><th style="width:12%">Nama WP</th><th style="width:10%">Telepon</th><th style="width:8%">Tgl Kunjungan</th><th style="width:25%">Keterangan</th></tr></thead>
+ <tbody>${body}</tbody></table><div class="foot">SI REKLAME KLUNGKUNG · Dokumen dicetak dari aplikasi</div>
+ <script>window.onload=()=>{const imgs=[...document.images];Promise.all(imgs.map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r}))).then(()=>setTimeout(()=>window.print(),350))};<\/script>
+ </body></html>`);
+ w.document.close();
+}
+
+function exportCsv(){const cols=['No','Nama Reklame','Lokasi Reklame','Kecamatan','URL Gambar','Nama Wajib Pajak','No Telp / WA','Tgl Kunjungan','Keterangan'];const rows=sortData([...data]).map((x,i)=>[i+1,x.namaReklame,x.alamat,x.kecamatan,x.gambarUrl,x.namaWP,x.telepon,x.tanggalKunjungan,x.keterangan]);const csv=[cols,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='Data_Potensi_WP_Reklame.csv';a.click();URL.revokeObjectURL(a.href)}
+loadData();
+</script></body></html>
