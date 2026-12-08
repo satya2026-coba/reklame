@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SIDATA-REKLAME Klungkung | Pendataan Potensi WP</title>
+<title>SI Reklame Klungkung | Pendataan Potensi WP</title>
 <script src="config.js"></script>
 <style>
 :root{--navy:#153b5b;--blue:#1d658e;--teal:#159b91;--bg:#f3f6fa;--ink:#1c2c3a;--muted:#718096;--line:#e4eaf0;--white:#fff;--orange:#f0a33a}
@@ -15,7 +15,7 @@ button,.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:650;cursor:
 .primary{background:var(--teal);color:#fff}.secondary{background:#e8f0f6;color:var(--navy)}.danger{background:#fff0ef;color:#b42318}.ghost{background:#ffffff22;color:#fff;border:1px solid #ffffff55}
 input,select,textarea{font:inherit;border:1px solid #d7e0e8;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);width:100%;outline:none}
 input:focus,select:focus,textarea:focus{border-color:#269baf;box-shadow:0 0 0 3px #159b911c}
-.search{flex:1;min-width:220px}.toolbar select{width:auto;min-width:165px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0 20px}
+.search{flex:1;min-width:220px}.toolbar select{width:auto;min-width:165px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:14px 0 20px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px;box-shadow:0 2px 8px #17334b08}.stat .k{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px;color:var(--navy)}.stat small{color:var(--muted)}
 .panel{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 2px 8px #17334b08}
 .panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -30,12 +30,12 @@ input:focus,select:focus,textarea:focus{border-color:#269baf;box-shadow:0 0 0 3p
 @media(max-width:600px){.site-footer{flex-direction:column;gap:5px}}
 </style></head>
 <body>
-<header><div class="brand"><div class="logo">▦</div><div><h1>SIDATA-REKLAME</h1><p>Sistem Pendataan dan Monitoring Potensi Wajib Pajak Reklame</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" onclick="openForm()">＋ Tambah Data</button></div></header>
+<header><div class="brand"><div class="logo">▦</div><div><h1>SI REKLAME KLUNGKUNG</h1><p>Sistem Pendataan dan Monitoring Potensi Wajib Pajak Reklame</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" onclick="openForm()">＋ Tambah Data</button></div></header>
 <main class="wrap">
-<div id="status" class="status">Hubungkan aplikasi dengan database Tampilan saat ini menggunakan data awal yang disertakan.</div>
+<div id="status" class="status">Hubungkan aplikasi dengan Google Spreadsheet melalui petunjuk pada README. Tampilan saat ini menggunakan data awal yang disertakan.</div>
 <div class="toolbar">
 <input id="q" class="search" placeholder="Cari nama reklame, alamat, wajib pajak..." oninput="render()">
-<select id="kecamatan" onchange="render()"><option value="">Semua Kecamatan</option><option>Banjarangkan</option><option>Dawan</option><option>Klungkung</option><option>Perlu Konfirmasi</option></select>
+<select id="kecamatan" onchange="render()"><option value="">Semua Kecamatan</option><option>Banjarangkan</option><option>Dawan</option><option>Klungkung</option><option>Nusa Penida</option><option>Perlu Konfirmasi</option></select>
 <select id="kunjungan" onchange="render()"><option value="">Semua Status Kunjungan</option><option value="sudah">Sudah dikunjungi</option><option value="belum">Belum ada keterangan</option></select>
 <button class="secondary" onclick="loadData()">↻ Muat Ulang</button><button class="secondary" onclick="exportCsv()">↓ Ekspor CSV</button><button class="primary" onclick="exportPdf()">↓ Export PDF</button>
 </div>
@@ -43,7 +43,7 @@ input:focus,select:focus,textarea:focus{border-color:#269baf;box-shadow:0 0 0 3p
 <div class="stat"><span class="k">Total Potensi WP</span><strong id="total">0</strong><small>Data reklame terdaftar</small></div>
 <div class="stat"><span class="k">Kecamatan Banjarangkan</span><strong id="banjarangkan">0</strong><small>Data lokasi</small></div>
 <div class="stat"><span class="k">Kecamatan Dawan</span><strong id="dawan">0</strong><small>Data lokasi</small></div>
-<div class="stat"><span class="k">Kecamatan Klungkung</span><strong id="klungkung">0</strong><small>Data lokasi</small></div>
+<div class="stat"><span class="k">Kecamatan Klungkung</span><strong id="klungkung">0</strong><small>Data lokasi</small></div><div class="stat"><span class="k">Kecamatan Nusa Penida</span><strong id="nusaPenida">0</strong><small>Data lokasi</small></div>
 </section>
 <section class="panel"><div class="panel-head"><div><h2>Daftar Potensi Wajib Pajak Reklame</h2><span class="muted" id="count">0 data</span></div><span class="muted">Urut kecamatan dan alamat</span></div>
 <div class="table-wrap"><table><thead><tr><th>No</th><th>Foto</th><th>Nama Reklame</th><th>Alamat / Lokasi</th><th>Kecamatan</th><th>Nama Wajib Pajak</th><th>No. Telp / WA</th><th>Tgl Kunjungan</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -63,7 +63,7 @@ input:focus,select:focus,textarea:focus{border-color:#269baf;box-shadow:0 0 0 3p
 <form id="recordForm" onsubmit="saveRecord(event)"><div class="form">
 <input type="hidden" id="recordId">
 <div class="field"><label>Nama Reklame *</label><input id="namaReklame" required></div>
-<div class="field"><label>Kecamatan *</label><select id="formKecamatan" required><option value="">Pilih Kecamatan</option><option>Banjarangkan</option><option>Dawan</option><option>Klungkung</option><option>Perlu Konfirmasi</option></select></div>
+<div class="field"><label>Kecamatan *</label><select id="formKecamatan" required><option value="">Pilih Kecamatan</option><option>Banjarangkan</option><option>Dawan</option><option>Klungkung</option><option>Nusa Penida</option><option>Perlu Konfirmasi</option></select></div>
 <div class="field full"><label>Alamat / Lokasi Reklame *</label><input id="alamat" required placeholder="Contoh: Jl Raya Banjarangkan"></div>
 <div class="field"><label>Nama Wajib Pajak</label><input id="namaWP"></div>
 <div class="field"><label>No. Telepon / WhatsApp</label><input id="telepon"></div>
@@ -77,7 +77,7 @@ let data=[],apiUrl=(window.APP_CONFIG&&window.APP_CONFIG.API_URL)||'';
 const $=id=>document.getElementById(id);
 function setStatus(msg,ok=false){$('status').textContent=msg;$('status').className='status'+(ok?' ok':'')}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function sortData(a){const order={'Banjarangkan':0,'Dawan':1,'Klungkung':2,'Perlu Konfirmasi':3};return a.sort((x,y)=>(order[x.kecamatan]??9)-(order[y.kecamatan]??9)||x.alamat.localeCompare(y.alamat,'id')||x.namaReklame.localeCompare(y.namaReklame,'id'))}
+function sortData(a){const order={'Banjarangkan':0,'Dawan':1,'Klungkung':2,'Nusa Penida':3,'Perlu Konfirmasi':4};return a.sort((x,y)=>(order[x.kecamatan]??9)-(order[y.kecamatan]??9)||x.alamat.localeCompare(y.alamat,'id')||x.namaReklame.localeCompare(y.namaReklame,'id'))}
 async function loadData(){
  if(apiUrl){try{const result=await jsonp({action:'list'});if(result.ok){data=result.data||[];setStatus('Terhubung dengan Google Spreadsheet. Data berhasil dimuat.',true);render();return;}throw Error(result.message||'Gagal memuat data')}catch(e){setStatus('Koneksi Spreadsheet gagal: '+e.message+'. Menampilkan data awal.');}}
  try{const r=await fetch(SEED_URL);if(!r.ok)throw Error('data awal tidak ditemukan');data=await r.json();setStatus('Mode data awal. Atur URL Web App Apps Script agar perubahan tersimpan ke Google Spreadsheet.');}catch(e){data=[];setStatus('Data belum tersedia. Periksa konfigurasi aplikasi.');}
@@ -87,7 +87,7 @@ function jsonp(params){return new Promise((resolve,reject)=>{const cb='wp_cb_'+D
 function render(){
  const q=$('q').value.toLowerCase(),k=$('kecamatan').value,v=$('kunjungan').value;
  const filtered=sortData(data.filter(x=>(!k||x.kecamatan===k)&&(!v||(v==='sudah'?/sudah dikunjungi/i.test(x.keterangan):!x.keterangan))&&[x.namaReklame,x.alamat,x.namaWP,x.telepon,x.keterangan].join(' ').toLowerCase().includes(q)));
- $('total').textContent=data.length;$('banjarangkan').textContent=data.filter(x=>x.kecamatan==='Banjarangkan').length;$('dawan').textContent=data.filter(x=>x.kecamatan==='Dawan').length;$('klungkung').textContent=data.filter(x=>x.kecamatan==='Klungkung').length;$('count').textContent=filtered.length+' data ditampilkan';
+ $('total').textContent=data.length;$('banjarangkan').textContent=data.filter(x=>x.kecamatan==='Banjarangkan').length;$('dawan').textContent=data.filter(x=>x.kecamatan==='Dawan').length;$('klungkung').textContent=data.filter(x=>x.kecamatan==='Klungkung').length;$('nusaPenida').textContent=data.filter(x=>x.kecamatan==='Nusa Penida').length;$('count').textContent=filtered.length+' data ditampilkan';
  $('rows').innerHTML=filtered.map((x,i)=>`<tr><td>${i+1}</td><td>${x.gambarUrl?`<a href="${esc(x.gambarUrl)}" target="_blank"><img class="thumb" src="${esc(x.gambarUrl)}" onerror="this.style.display='none'"></a>`:'<span class="thumb" style="display:grid;place-items:center">—</span>'}</td><td><b>${esc(x.namaReklame)}</b></td><td>${esc(x.alamat)}</td><td><span class="pill">${esc(x.kecamatan)}</span></td><td>${esc(x.namaWP)}</td><td>${esc(x.telepon)}</td><td>${esc(x.tanggalKunjungan)}</td><td>${esc(x.keterangan)}</td><td><div class="actions"><button class="secondary mini" onclick="editRecord('${esc(x.id)}')">Edit</button><button class="danger mini" onclick="deleteRecord('${esc(x.id)}')">Hapus</button></div></td></tr>`).join('');
  $('empty').classList.toggle('hidden',filtered.length>0);
 }
@@ -162,7 +162,7 @@ function exportPdf(){
  tr{break-inside:avoid}
  </style></head><body><h1>${title}</h1><p class="sub">${sub}</p>
  <table><thead><tr><th style="width:3%">No</th><th style="width:8%">Foto</th><th style="width:13%">Nama Reklame</th><th style="width:13%">Alamat / Lokasi</th><th style="width:8%">Kecamatan</th><th style="width:12%">Nama WP</th><th style="width:10%">Telepon</th><th style="width:8%">Tgl Kunjungan</th><th style="width:25%">Keterangan</th></tr></thead>
- <tbody>${body}</tbody></table><div class="foot">SIDATA-REKLAME KLUNGKUNG · Dokumen dicetak dari aplikasi</div>
+ <tbody>${body}</tbody></table><div class="foot">SI REKLAME KLUNGKUNG · Dokumen dicetak dari aplikasi</div>
  <script>window.onload=()=>{const imgs=[...document.images];Promise.all(imgs.map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r}))).then(()=>setTimeout(()=>window.print(),350))};<\\/script>
  </body></html>`);
  w.document.close();
