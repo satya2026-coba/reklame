@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SI Reklame Klungkung | Pendataan Potensi WP</title>
+<title>SIDATA Reklame Klungkung | Pendataan Potensi WP</title>
 <script src="config.js"></script>
 <style>
 :root{--navy:#153b5b;--blue:#1d658e;--teal:#159b91;--bg:#f3f6fa;--ink:#1c2c3a;--muted:#718096;--line:#e4eaf0;--white:#fff;--orange:#f0a33a}
@@ -30,7 +30,7 @@ input:focus,select:focus,textarea:focus{border-color:#269baf;box-shadow:0 0 0 3p
 @media(max-width:600px){.site-footer{flex-direction:column;gap:5px}}
 </style></head>
 <body>
-<header><div class="brand"><div class="logo">▦</div><div><h1>SI REKLAME KLUNGKUNG</h1><p>Sistem Pendataan dan Monitoring Potensi Wajib Pajak Reklame</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" onclick="openForm()">＋ Tambah Data</button></div></header>
+<header><div class="brand"><div class="logo">▦</div><div><h1>SIDATA REKLAME KLUNGKUNG</h1><p>Sistem Pendataan dan Monitoring Potensi Wajib Pajak Reklame</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" onclick="openForm()">＋ Tambah Data</button></div></header>
 <main class="wrap">
 <div id="status" class="status">Hubungkan aplikasi dengan Google Spreadsheet melalui petunjuk pada README. Tampilan saat ini menggunakan data awal yang disertakan.</div>
 <div class="toolbar">
@@ -162,7 +162,7 @@ function exportPdf(){
  tr{break-inside:avoid}
  </style></head><body><h1>${title}</h1><p class="sub">${sub}</p>
  <table><thead><tr><th style="width:3%">No</th><th style="width:8%">Foto</th><th style="width:13%">Nama Reklame</th><th style="width:13%">Alamat / Lokasi</th><th style="width:8%">Kecamatan</th><th style="width:12%">Nama WP</th><th style="width:10%">Telepon</th><th style="width:8%">Tgl Kunjungan</th><th style="width:25%">Keterangan</th></tr></thead>
- <tbody>${body}</tbody></table><div class="foot">SI REKLAME KLUNGKUNG · Dokumen dicetak dari aplikasi</div>
+ <tbody>${body}</tbody></table><div class="foot">SIDATA REKLAME KLUNGKUNG · Dokumen dicetak dari aplikasi</div>
  <script>window.onload=()=>{const imgs=[...document.images];Promise.all(imgs.map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r}))).then(()=>setTimeout(()=>window.print(),350))};<\\/script>
  </body></html>`);
  w.document.close();
