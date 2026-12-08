@@ -58,7 +58,8 @@ input:focus,select:focus,textarea:focus{border-color:#269baf;box-shadow:0 0 0 3p
     <a href="https://sipatuh-pi.vercel.app/#" target="_blank" rel="noopener">Terms of Service</a>
   </nav>
 </footer>
-\n<div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h3 id="formTitle">Tambah Data Potensi WP</h3><button class="secondary mini" onclick="closeForm()">✕ Tutup</button></div>
+\n<iframe name="uploadFrame" id="uploadFrame" style="display:none"></iframe>
+<div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h3 id="formTitle">Tambah Data Potensi WP</h3><button class="secondary mini" onclick="closeForm()">✕ Tutup</button></div>
 <form id="recordForm" onsubmit="saveRecord(event)"><div class="form">
 <input type="hidden" id="recordId">
 <div class="field"><label>Nama Reklame *</label><input id="namaReklame" required></div>
@@ -67,7 +68,7 @@ input:focus,select:focus,textarea:focus{border-color:#269baf;box-shadow:0 0 0 3p
 <div class="field"><label>Nama Wajib Pajak</label><input id="namaWP"></div>
 <div class="field"><label>No. Telepon / WhatsApp</label><input id="telepon"></div>
 <div class="field"><label>Tanggal Kunjungan</label><input id="tanggal" placeholder="Contoh: 7 Desember 2026"></div>
-<div class="field"><label>URL Foto Reklame</label><input id="gambarUrl" placeholder="https://..."><div class="hint">Masukkan tautan foto yang dapat diakses publik. Upload foto langsung dapat ditambahkan melalui Google Drive.</div></div>
+<div class="field"><label>Foto Reklame</label><input id="fotoFile" type="file" accept="image/*" onchange="previewPhoto(event)"><div class="hint">Pilih foto langsung dari perangkat (JPG, PNG, WEBP). Maksimal 8 MB. Foto disimpan ke Google Drive.</div><div id="photoPreview" style="margin-top:8px"></div></div>
 <div class="field full"><label>Keterangan / Hasil Kunjungan</label><textarea id="keterangan" placeholder="Catatan hasil pendataan atau kunjungan..."></textarea></div>
 </div><div class="dialog-foot"><button type="button" class="secondary" onclick="closeForm()">Batal</button><button class="primary" type="submit">Simpan Data</button></div></form></div></div>
 <script>
@@ -90,10 +91,47 @@ function render(){
  $('rows').innerHTML=filtered.map((x,i)=>`<tr><td>${i+1}</td><td>${x.gambarUrl?`<a href="${esc(x.gambarUrl)}" target="_blank"><img class="thumb" src="${esc(x.gambarUrl)}" onerror="this.style.display='none'"></a>`:'<span class="thumb" style="display:grid;place-items:center">—</span>'}</td><td><b>${esc(x.namaReklame)}</b></td><td>${esc(x.alamat)}</td><td><span class="pill">${esc(x.kecamatan)}</span></td><td>${esc(x.namaWP)}</td><td>${esc(x.telepon)}</td><td>${esc(x.tanggalKunjungan)}</td><td>${esc(x.keterangan)}</td><td><div class="actions"><button class="secondary mini" onclick="editRecord('${esc(x.id)}')">Edit</button><button class="danger mini" onclick="deleteRecord('${esc(x.id)}')">Hapus</button></div></td></tr>`).join('');
  $('empty').classList.toggle('hidden',filtered.length>0);
 }
-function openForm(x=null){$('recordForm').reset();$('recordId').value=x?.id||'';$('formTitle').textContent=x?'Edit Data Potensi WP':'Tambah Data Potensi WP';if(x){$('namaReklame').value=x.namaReklame||'';$('formKecamatan').value=x.kecamatan||'';$('alamat').value=x.alamat||'';$('namaWP').value=x.namaWP||'';$('telepon').value=x.telepon||'';$('tanggal').value=x.tanggalKunjungan||'';$('gambarUrl').value=x.gambarUrl||'';$('keterangan').value=x.keterangan||''}$('modal').classList.add('show')}
+function openForm(x=null){$('recordForm').reset();$('photoPreview').innerHTML='';$('recordId').value=x?.id||'';$('formTitle').textContent=x?'Edit Data Potensi WP':'Tambah Data Potensi WP';if(x){$('namaReklame').value=x.namaReklame||'';$('formKecamatan').value=x.kecamatan||'';$('alamat').value=x.alamat||'';$('namaWP').value=x.namaWP||'';$('telepon').value=x.telepon||'';$('tanggal').value=x.tanggalKunjungan||'';$('fotoFile').value='';$('photoPreview').innerHTML=x.gambarUrl?'<img src="'+esc(x.gambarUrl)+'" style="max-width:150px;max-height:100px;border-radius:8px"><div class="hint">Foto saat ini. Pilih file baru jika ingin mengganti.</div>':'';$('keterangan').value=x.keterangan||''}$('modal').classList.add('show')}
 function closeForm(){$('modal').classList.remove('show')}
 function editRecord(id){const x=data.find(r=>String(r.id)===String(id));if(x)openForm(x)}
-async function saveRecord(e){e.preventDefault();const id=$('recordId').value||String(Date.now());const x={id,namaReklame:$('namaReklame').value.trim(),kecamatan:$('formKecamatan').value,alamat:$('alamat').value.trim(),namaWP:$('namaWP').value.trim(),telepon:$('telepon').value.trim(),tanggalKunjungan:$('tanggal').value.trim(),gambarUrl:$('gambarUrl').value.trim(),keterangan:$('keterangan').value.trim()};const old=data.findIndex(r=>String(r.id)===String(id));if(old>=0)data[old]=x;else data.push(x);closeForm();render();if(apiUrl){try{const res=await jsonp({action:'save',payload:JSON.stringify(x)});if(!res.ok)throw Error(res.message||'Gagal menyimpan');setStatus('Data berhasil disimpan ke Google Spreadsheet.',true)}catch(err){setStatus('Data tampil di layar, tetapi gagal tersimpan ke Spreadsheet: '+err.message)}}else setStatus('Data berubah di tampilan sementara. Hubungkan Apps Script agar tersimpan permanen.');}
+function previewPhoto(e){
+ const file=e.target.files&&e.target.files[0];if(!file){$('photoPreview').innerHTML='';return;}
+ if(!file.type.startsWith('image/')){alert('Pilih file gambar yang valid.');e.target.value='';return;}
+ if(file.size>8*1024*1024){alert('Ukuran foto maksimal 8 MB.');e.target.value='';return;}
+ const url=URL.createObjectURL(file);$('photoPreview').innerHTML='<img src="'+url+'" style="max-width:180px;max-height:120px;object-fit:contain;border-radius:8px"><div class="hint">'+esc(file.name)+' · '+(file.size/1024/1024).toFixed(2)+' MB</div>';
+}
+function postUpload(payload){
+ return new Promise((resolve,reject)=>{
+   const frame=$('uploadFrame'),form=document.createElement('form');
+   form.method='POST';form.action=apiUrl;form.target='uploadFrame';form.style.display='none';
+   const field=document.createElement('input');field.name='payload';field.value=JSON.stringify(payload);form.appendChild(field);
+   document.body.appendChild(form);
+   let finished=false;const done=()=>{if(finished)return;finished=true;form.remove();resolve(true)};
+   frame.addEventListener('load',done,{once:true});form.submit();setTimeout(done,9000);
+ });
+}
+async function saveRecord(e){
+ e.preventDefault();
+ const id=$('recordId').value||String(Date.now()),old=data.find(r=>String(r.id)===String(id));
+ const file=$('fotoFile').files&&$('fotoFile').files[0];
+ const x={id,namaReklame:$('namaReklame').value.trim(),kecamatan:$('formKecamatan').value,alamat:$('alamat').value.trim(),namaWP:$('namaWP').value.trim(),telepon:$('telepon').value.trim(),tanggalKunjungan:$('tanggal').value.trim(),gambarUrl:old?.gambarUrl||'',keterangan:$('keterangan').value.trim()};
+ if(file){
+   if(!apiUrl){alert('Koneksi Google Spreadsheet belum disetel. Foto langsung memerlukan koneksi backend.');return;}
+   if(file.size>8*1024*1024){alert('Ukuran foto maksimal 8 MB.');return;}
+   const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+   x.fotoBase64=String(dataUrl).split(',')[1];x.fotoMime=file.type;x.fotoNama=file.name;
+ }
+ if(old){data[data.indexOf(old)]=x}else{data.push(x)}
+ closeForm();render();
+ if(apiUrl){
+   try{
+     if(file){await postUpload({action:'save',record:x});}
+     else{const res=await jsonp({action:'save',payload:JSON.stringify(x)});if(!res.ok)throw Error(res.message||'Gagal menyimpan');}
+     await new Promise(r=>setTimeout(r,1800));await loadData();
+     setStatus('Data berhasil disimpan. Foto dikirim ke Google Drive.',true);
+   }catch(err){setStatus('Gagal menyimpan ke backend: '+err.message)}
+ }else setStatus('Data hanya tampil sementara. Hubungkan backend untuk menyimpan permanen.');
+}
 async function deleteRecord(id){if(!confirm('Hapus data ini?'))return;const old=data.find(x=>String(x.id)===String(id));data=data.filter(x=>String(x.id)!==String(id));render();if(apiUrl){try{const r=await jsonp({action:'delete',id});if(!r.ok)throw Error(r.message);setStatus('Data berhasil dihapus dari Spreadsheet.',true)}catch(e){if(old)data.push(old);render();setStatus('Gagal menghapus data: '+e.message)}}}
 
 function exportPdf(){
@@ -125,7 +163,7 @@ function exportPdf(){
  </style></head><body><h1>${title}</h1><p class="sub">${sub}</p>
  <table><thead><tr><th style="width:3%">No</th><th style="width:8%">Foto</th><th style="width:13%">Nama Reklame</th><th style="width:13%">Alamat / Lokasi</th><th style="width:8%">Kecamatan</th><th style="width:12%">Nama WP</th><th style="width:10%">Telepon</th><th style="width:8%">Tgl Kunjungan</th><th style="width:25%">Keterangan</th></tr></thead>
  <tbody>${body}</tbody></table><div class="foot">SI REKLAME KLUNGKUNG · Dokumen dicetak dari aplikasi</div>
- <script>window.onload=()=>{const imgs=[...document.images];Promise.all(imgs.map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r}))).then(()=>setTimeout(()=>window.print(),350))};<\/script>
+ <script>window.onload=()=>{const imgs=[...document.images];Promise.all(imgs.map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r}))).then(()=>setTimeout(()=>window.print(),350))};<\\/script>
  </body></html>`);
  w.document.close();
 }

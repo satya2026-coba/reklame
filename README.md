@@ -44,7 +44,7 @@ Aplikasi pendataan dan monitoring potensi Wajib Pajak (WP) Reklame. Frontend sta
 - Dashboard jumlah seluruh potensi WP dan ringkasan per kecamatan.
 - Tabel daftar reklame dengan pencarian nama reklame, alamat, WP, telepon, dan keterangan.
 - Filter kecamatan serta status kunjungan.
-- Form tambah dan edit data, termasuk URL foto reklame.
+- Form tambah dan edit data, termasuk unggah foto langsung dari perangkat ke Google Drive (maksimal 8 MB).
 - Hapus data dengan konfirmasi.
 - Pengurutan otomatis berdasarkan kecamatan kemudian alamat.
 - Ekspor data hasil pendataan ke CSV.
@@ -56,3 +56,12 @@ Foto tertanam dari workbook sumber telah diekstrak ke folder `assets/` dan foto 
 - **Data tidak termuat:** pastikan URL `/exec` benar, deployment aktif, dan akses Web App sesuai kebijakan.
 - **Perubahan tidak tersimpan:** pastikan `setupDatabase()` sudah dijalankan dan tab `DataReklame` tersedia.
 - **Masih tampil data awal:** periksa status koneksi di bagian atas aplikasi; jika API gagal, aplikasi beralih ke data awal sebagai pratinjau.
+
+
+## Unggah foto langsung
+- Pada form tambah/edit, pilih file foto dari perangkat. Tidak perlu menempelkan URL gambar.
+- Foto disimpan otomatis ke folder Google Drive `SI_REKLAME_KLUNGKUNG_FOTO`; tautannya dicatat pada kolom `gambarUrl` di Spreadsheet.
+- Saat pertama kali menerima unggahan, Apps Script meminta izin akses Google Drive. Pastikan akun pemilik deployment memberikan izin.
+- Foto diatur `Anyone with the link – Viewer` agar dapat tampil pada halaman web. Terapkan hanya jika kebijakan pengelolaan data instansi mengizinkan.
+- Batas ukuran foto 8 MB per file.
+- Setelah memperbarui `Code.gs`, buat deployment versi baru atau edit deployment yang sudah ada agar backend memakai kode terbaru.
